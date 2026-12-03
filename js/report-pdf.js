@@ -33,11 +33,11 @@ function imageSize(src) {
   });
 }
 
-const INK = [38, 44, 62];
+const INK = [31, 30, 28];
 const MUTED = [110, 104, 96];
-const LINE = [226, 218, 204];
-const PAPER = [248, 243, 233];
-const ACCENT = [122, 46, 58];      // bordeaux de la couverture
+const LINE = [229, 223, 212];
+const PAPER = [246, 243, 237];
+const ACCENT = [164, 71, 63];      // sanguine, l'accent de l'appli
 const LEVELS = {                   // couleurs de l'intensité, comme dans l'appli
   0: [143, 170, 150], low: [196, 170, 84], mid: [214, 133, 64], high: [196, 84, 62], max: [150, 40, 52]
 };
@@ -86,15 +86,18 @@ export async function buildReportPdf(r) {
   }
 
   /* ---------- En-tête ---------- */
-  fill(ACCENT);
-  pdf.rect(0, 0, W, 30, "F");
-  font("bold", 18); pdf.setTextColor(255, 255, 255);
-  pdf.text(clean(r.title), M, 13);
-  font("normal", 10);
-  pdf.text(clean(r.subtitle), M, 20);
-  font("normal", 8.5);
-  pdf.text(clean(`Ponos · carnet de santé tenu par le patient · généré le ${r.generatedOn}`), M, 26);
-  y = 38;
+  font("bold", 8); color(MUTED);
+  pdf.text(clean("PONOS · CARNET DE SANTÉ"), M, y + 2);
+  pdf.text(clean(`Généré le ${r.generatedOn}`), W - M, y + 2, { align: "right" });
+  y += 9;
+  font("bold", 19); color(INK);
+  for (const ln of pdf.splitTextToSize(clean(r.title), CW)) { pdf.text(ln, M, y + 5); y += 8; }
+  font("normal", 10); color(MUTED);
+  pdf.text(clean(r.subtitle), M, y + 3);
+  y += 7;
+  draw(ACCENT); pdf.setLineWidth(0.6);
+  pdf.line(M, y, M + 18, y);
+  y += 7;
 
   // Patient / destinataire
   fill(PAPER); draw(LINE);
@@ -106,6 +109,7 @@ export async function buildReportPdf(r) {
   labelled("Période", r.period);
   if (r.doctor) labelled("À l’attention de", r.doctor);
   const boxH = y - boxTop + 2;
+  pdf.setLineWidth(0.25);
   pdf.roundedRect(M - 3, boxTop, CW + 6, boxH, 2, 2, "S");
   y = Math.max(y, startY) + 6;
 

@@ -20,7 +20,7 @@ Ton carnet de santé intime : douleurs, blessures, migraines et cycle, notés jo
   - les **symptômes** (ceux proposés par la liste, plus les tiens),
   - les **soins et médicaments**,
   - un **texte libre** sur papier ligné,
-  - jusqu’à **6 photos** (appareil photo ou galerie), affichées en polaroïds.
+  - jusqu’à **6 photos** (appareil photo ou galerie), affichées en vignettes (appui pour voir en grand).
 
   Une page notée avant la date de début du suivi avance cette date automatiquement.
 - **Accueil** : les suivis en cours, avec leur bande des 14 derniers jours, et un rappel des suivis pas encore notés aujourd’hui.
@@ -54,23 +54,25 @@ Le PDF est fabriqué dans le navigateur (jsPDF, embarqué dans `js/vendor`, mis 
 - **Se déconnecter** efface aussi ce cache de l’appareil.
 - **Exporter mon carnet (JSON)** et **Tout effacer** sont dans Mon profil.
 
-## Charte graphique : le carnet intime
+## Charte graphique : un carnet sobre
 
-- **Logo** : un carnet relié cuir bordeaux, son signet doré, et la ligne du pouls. Fichiers : `favicon.svg`, `favicon.ico`, `icons/`.
-- **Papier** : pages crème lignées de bleu, marge rouge, trous de reliure ; ruban adhésif de la couleur du suivi ; photos en polaroïds légèrement inclinés ; tampon « Terminé ». L’écran de connexion est la couverture du carnet, avec son étiquette et son élastique.
-- **Couleurs** :
+- **Esprit** : un carnet de papier, sans décor. Fond ivoire, pages blanches cassées bordées d’un filet fin, beaucoup d’espace. Les dates sont en italique comme dans un journal, et seules les zones d’écriture libre gardent de fines lignes de cahier.
+- **Logo** : un carnet fermé avec la ligne du pouls et un signet sanguine. Fichiers : `favicon.svg`, `favicon.ico`, `icons/`.
+- **Couleurs** : une seule couleur d’accent (sanguine), le reste en encre et papier.
 
   | Rôle | Clair | Sombre |
   |---|---|---|
-  | Bureau (fond) | `#EADFCB` | `#16130F` |
-  | Papier | `#FBF6EC` | `#221E19` |
-  | Texte, boutons principaux | `#2A2F45` | `#EDE4D3` |
-  | Couverture, titres | `#7A2E3A` | `#9E4252` |
-  | Signet | `#C9A24A` | `#C9A24A` |
+  | Fond | `#F6F3ED` | `#151412` |
+  | Surface (pages) | `#FFFDF9` | `#1D1C19` |
+  | Texte, boutons principaux | `#1F1E1C` / `#23262E` | `#ECE7DE` |
+  | Texte secondaire | `#77716A` | `#9C958A` |
+  | Filets | `#E5DFD4` | `#33302A` |
+  | Accent (signet, liens, PDF) | `#A4473F` | `#D9877B` |
 
-  Encres des suivis : encre bleue, violette, bordeaux, rose, rouille, ocre, sapin, sépia, ardoise.
-  Intensité : `#8FAA96` (aucune), `#C4AA54` (légère), `#D68540` (modérée), `#C4543E` (forte), `#962834` (insupportable).
-- **Typographie** : *Caveat* (écriture à la main) pour les titres, dates et chiffres ; *Lora* pour le texte (Google Fonts).
+  Encres des suivis, discrètes (icône et surtitre seulement) : encre bleue, violette, bordeaux, rose, rouille, ocre, sapin, sépia, ardoise.
+  Intensité : `#93AA9A` (aucune), `#C7AA5E` (légère), `#D38A52` (modérée), `#C35B48` (forte), `#973840` (insupportable).
+- **Typographie** : *Newsreader* (serif éditoriale) pour les titres, les dates, les chiffres et le texte du journal ; *Inter* pour l’interface (Google Fonts).
+- **Formes** : cartes arrondies à filet fin, boutons et filtres en pilule, photos en vignettes arrondies. Le PDF reprend la même sobriété : en-tête typographique, filet sanguine, pas d’aplat.
 
 ---
 
@@ -113,7 +115,7 @@ La clé `apiKey` d’une app web Firebase n’est pas un secret (elle identifie 
 
 ```
 index.html
-css/style.css            style « carnet intime », clair et sombre
+css/style.css            style « carnet sobre », clair et sombre
 js/firebase-config.js    configuration et initialisation Firebase
 js/app.js                connexion, navigation, carnet, suivis, pages du jour, calendrier, liste,
                          profil, médecins, bilan PDF et envoi, export

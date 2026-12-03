@@ -67,15 +67,17 @@ const dfWeekday = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "nume
 const dfWeekdayY = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const dfMonth = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
 
-const fmtDay = k => (k ? dfLong.format(dayToDate(k)) : "");
+// « 1 décembre » → « 1er décembre »
+const premier = s => s.replace(/(^|\s)1(?=\s)/, "$11er");
+const fmtDay = k => (k ? premier(dfLong.format(dayToDate(k))) : "");
 const fmtDayShort = k => {
   if (!k) return "";
   const d = dayToDate(k);
-  return d.getFullYear() === new Date().getFullYear() ? dfShort.format(d) : dfLong.format(d);
+  return premier(d.getFullYear() === new Date().getFullYear() ? dfShort.format(d) : dfLong.format(d));
 };
 const fmtWeekday = k => {
   const d = dayToDate(k);
-  return cap((d.getFullYear() === new Date().getFullYear() ? dfWeekday : dfWeekdayY).format(d));
+  return cap(premier((d.getFullYear() === new Date().getFullYear() ? dfWeekday : dfWeekdayY).format(d)));
 };
 function relDay(k) {
   const n = diffDays(k, today());
@@ -507,7 +509,6 @@ function episodeCard(ep) {
   const closed = ep.status === "closed";
   return `
     <a class="ep-card ${inkClass(ep.color)}${closed ? " is-closed" : ""}" href="#/s/${encodeURIComponent(ep.id)}">
-      <span class="tape" aria-hidden="true"></span>
       <span class="ep-icon"><i class="fa-solid fa-${esc(ep.icon || "notes-medical")}" aria-hidden="true"></i></span>
       <span class="ep-body">
         <span class="ep-type">${esc(ep.typeName)}${ep.zone ? ` · ${esc(ep.zone)}` : ""}</span>
@@ -710,7 +711,7 @@ function entryHtml(ep, e) {
       ${e.care ? `<p class="care"><i class="fa-solid fa-pills" aria-hidden="true"></i>${esc(e.care)}</p>` : ""}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
       ${e.photos?.length ? `<div class="polaroids">${e.photos.map((p, i) => `
-        <button type="button" class="polaroid" data-photo="${esc(p.fileId)}" style="--r:${((i * 37) % 7) - 3}deg" aria-label="Voir la photo">
+        <button type="button" class="polaroid" data-photo="${esc(p.fileId)}" aria-label="Voir la photo">
           <img src="${esc(p.thumb)}" alt="">
         </button>`).join("")}</div>` : ""}
     </article>`;
@@ -743,7 +744,6 @@ function renderEpisode(view, route) {
 
   view.innerHTML = `
     <section class="ep-head page ${inkClass(ep.color)}">
-      <span class="tape" aria-hidden="true"></span>
       <div class="ep-head-top">
         <span class="ep-icon ep-icon--lg"><i class="fa-solid fa-${esc(ep.icon || "notes-medical")}" aria-hidden="true"></i></span>
         <div>
@@ -1004,7 +1004,7 @@ function openEntrySheet(ep, entry = null, presetDay = null) {
         const all = [...photos.kept.map(p => ({ id: p.fileId, thumb: p.thumb, kind: "kept" })),
                      ...photos.added.map(p => ({ id: p.tmp, thumb: p.thumb, kind: "added" }))];
         grid.innerHTML = all.map((p, i) => `
-          <div class="polaroid polaroid--edit" style="--r:${((i * 37) % 7) - 3}deg">
+          <div class="polaroid polaroid--edit">
             <img src="${esc(p.thumb)}" alt="">
             <button type="button" class="icon-btn photo-remove" data-rm="${esc(p.id)}" data-kind="${p.kind}" aria-label="Retirer la photo"><i class="fa-solid fa-xmark"></i></button>
           </div>`).join("") + (busy ? `<div class="polaroid polaroid--busy"><i class="fa-solid fa-spinner fa-spin"></i></div>` : "");

@@ -1,7 +1,7 @@
 // Service worker de Ponos : l'appli s'ouvre et fonctionne hors ligne.
 // Les données (Firestore) ont leur propre cache local ; ici on ne garde que les fichiers de l'appli.
 
-const SHELL = "ponos-shell-v1";
+const SHELL = "ponos-shell-v2";
 const SHELL_FILES = [
   "./", "./index.html", "./css/style.css", "./manifest.webmanifest", "./favicon.svg",
   "./js/app.js", "./js/firebase-config.js", "./js/catalog.js", "./js/images.js",

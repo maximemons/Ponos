@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F4ECDD" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F3ED" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Ponos : ton carnet de santé intime. Douleurs, blessures, migraines et cycle, jour après jour, avec tes notes et tes photos.">
   <meta name="robots" content="noindex">
   <title>Ponos</title>
@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Lora:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Inter:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -33,16 +33,14 @@
   <!-- Écran de connexion : la couverture du carnet -->
   <section id="login-screen" class="login hidden" aria-labelledby="login-title">
     <div class="cover">
-      <div class="cover-label">
-        <svg class="brand-mark brand-mark--lg" aria-hidden="true"><use href="#mark"/></svg>
-        <h1 id="login-title" class="login-title">Ponos</h1>
-        <p class="login-sub">carnet de santé intime</p>
-      </div>
+      <svg class="brand-mark brand-mark--lg" aria-hidden="true"><use href="#mark"/></svg>
+      <h1 id="login-title" class="login-title">Ponos</h1>
+      <p class="login-sub">Carnet de santé</p>
       <p class="login-text">Tes douleurs, tes blessures, tes migraines et ton cycle, notés jour après jour. Avec tes mots, et tes photos si tu veux.</p>
 
       <button id="btn-login-google" class="btn btn-google" type="button">
         <i class="fa-brands fa-google" aria-hidden="true"></i>
-        <span>Ouvrir mon carnet avec Google</span>
+        <span>Continuer avec Google</span>
       </button>
       <p id="login-error" class="login-error hidden" role="alert"></p>
       <p class="login-fine"><i class="fa-solid fa-lock" aria-hidden="true"></i> Ce que tu écris n’est lisible que par toi.</p>
@@ -83,13 +81,12 @@
   <div id="sheet-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Marque : un carnet relié cuir, son signet, et la ligne du pouls -->
+  <!-- Marque : un carnet, son signet, et la ligne du pouls -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 64 64">
-      <rect class="mark-cover" x="13" y="7" width="40" height="50" rx="5"/>
-      <rect class="mark-spine" x="13" y="7" width="8" height="50" rx="4"/>
-      <path class="mark-pulse" d="M25 34h6l3-9 5 16 3-7h6"/>
-      <path class="mark-ribbon" d="M41 7h6v17l-3-3-3 3z"/>
+      <rect class="mark-cover" x="13" y="7" width="40" height="50" rx="6"/>
+      <path class="mark-pulse" d="M24 33h6l3-8 5 15 3-7h7"/>
+      <path class="mark-ribbon" d="M42 7h5v14l-2.5-2.5L42 21z"/>
     </symbol>
   </svg>
 
