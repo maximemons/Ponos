@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4ECDD" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Ponos : ton carnet de santé intime. Douleurs, blessures, migraines et cycle, jour après jour, avec tes notes et tes photos.">
+  <meta name="robots" content="noindex">
+  <title>Ponos</title>
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ponos">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Lora:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Chargement -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <svg class="brand-mark brand-mark--lg"><use href="#mark"/></svg>
+  </div>
+
+  <!-- Écran de connexion : la couverture du carnet -->
+  <section id="login-screen" class="login hidden" aria-labelledby="login-title">
+    <div class="cover">
+      <div class="cover-label">
+        <svg class="brand-mark brand-mark--lg" aria-hidden="true"><use href="#mark"/></svg>
+        <h1 id="login-title" class="login-title">Ponos</h1>
+        <p class="login-sub">carnet de santé intime</p>
+      </div>
+      <p class="login-text">Tes douleurs, tes blessures, tes migraines et ton cycle, notés jour après jour. Avec tes mots, et tes photos si tu veux.</p>
+
+      <button id="btn-login-google" class="btn btn-google" type="button">
+        <i class="fa-brands fa-google" aria-hidden="true"></i>
+        <span>Ouvrir mon carnet avec Google</span>
+      </button>
+      <p id="login-error" class="login-error hidden" role="alert"></p>
+      <p class="login-fine"><i class="fa-solid fa-lock" aria-hidden="true"></i> Ce que tu écris n’est lisible que par toi.</p>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <button id="btn-back" class="icon-btn hidden" type="button" aria-label="Retour">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <a id="btn-home" class="topbar-brand" href="#/" aria-label="Mon carnet">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+      </a>
+      <div class="topbar-title">
+        <h1 id="topbar-title">Ponos</h1>
+        <span id="topbar-kicker" class="topbar-kicker"></span>
+      </div>
+      <div id="topbar-actions" class="topbar-actions"></div>
+      <button id="btn-account" class="avatar-btn" type="button" aria-label="Mon compte">
+        <img id="user-avatar" alt="" referrerpolicy="no-referrer">
+        <i class="fa-solid fa-user"></i>
+      </button>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <button id="fab" class="add-btn hidden" type="button"></button>
+
+    <nav class="tabbar" aria-label="Navigation principale">
+      <a href="#/" data-tab="home"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Carnet</span></a>
+      <a href="#/calendrier" data-tab="calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Calendrier</span></a>
+      <a href="#/liste" data-tab="list"><i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>Ma liste</span></a>
+    </nav>
+  </div>
+
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Marque : un carnet relié cuir, son signet, et la ligne du pouls -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect class="mark-cover" x="13" y="7" width="40" height="50" rx="5"/>
+      <rect class="mark-spine" x="13" y="7" width="8" height="50" rx="4"/>
+      <path class="mark-pulse" d="M25 34h6l3-9 5 16 3-7h6"/>
+      <path class="mark-ribbon" d="M41 7h6v17l-3-3-3 3z"/>
+    </symbol>
+  </svg>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
